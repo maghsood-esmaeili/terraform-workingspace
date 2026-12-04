@@ -6,6 +6,7 @@ module "webserver_cluster" {
   instance_type = "t2.micro"
   min_size = 2
   max_size = 4
+<<<<<<< HEAD
 }
 resource "aws_autoscaling_schedule" "scaling_out_during_buisness_hours" {
   scheduled_action_name = "scale-out-during-business-hours"
@@ -24,3 +25,8 @@ resource "aws_autoscaling_schedule" "scaling_in_at_night" {
   recurrence = "0 17 * * *"
   autoscaling_group_name = module.webserver_cluster.asg_name
 }
+=======
+  enable_autoscaling = true
+  
+}
+>>>>>>> 942fddf5923cc99457c24b747308104ce750bc75

@@ -9,6 +9,7 @@ module "webserver_cluster" {
   instance_type = "t2.micro"
   min_size = 1
   max_size = 2
+<<<<<<< HEAD
 }
 
 resource "aws_security_group_rule" "inbound_port" {
@@ -19,6 +20,15 @@ resource "aws_security_group_rule" "inbound_port" {
   protocol = "tcp"
   cidr_blocks = ["0.0.0.0/0"] 
   
+=======
+  enable_autoscaling = true
+}
+
+module "lightsail_project" {
+  source = "../../../../modules/services/serverless/lightsail"
+  lightsail_name = "my_web_server"
+  availability_zone = "us-east-1a"
+>>>>>>> 942fddf5923cc99457c24b747308104ce750bc75
 }
 
 terraform {

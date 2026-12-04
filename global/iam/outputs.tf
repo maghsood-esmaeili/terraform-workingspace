@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # when using count and find modules and resources as list
 # output "first_arn" {
 #     value = aws_iam_user.example[0].arn
@@ -33,4 +34,30 @@ output "short_upper_users" {
 output "list_of_hero_presenter" {
     value = [for key, value in var.hero_users : "${key} has ${value} ablility"]
     description = "shows ability of each heros"
+=======
+output "uppercase_user_map" {
+  value       = { for user, ability in var.users_ability : upper(user) => upper(ability) }
+  description = "convert user list to "
+}
+
+output "for_decleritive" {
+  value = "%{for user, ablility in var.users_ability} ${user} -> ${ablility} %{endfor}"
+}
+
+output "neo_access_arn" {
+  value = one(concat(
+    aws_iam_policy.cloudwatch_full_access[*].policy_arn,
+    aws_iam_policy.cloudwatch_read_only[*].policy_arn
+    )
+  )
+}
+
+output "for_directive_index_if" {
+  value = <<EOF
+  %{~for i, name in var.users~}
+  ${name}%{if length(var.users) - 1 > i}, %{else}.
+   %{endif}
+  %{~endfor~}
+  EOF
+>>>>>>> 942fddf5923cc99457c24b747308104ce750bc75
 }
