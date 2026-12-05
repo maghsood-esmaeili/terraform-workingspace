@@ -1,5 +1,5 @@
 module "data_store" {
-  source = "../../../modules/data-stores/mysql"
+  source = "github.com/maghsood-esmaeili/terraform-asg-module/data-stores/mysql?ref=v0.0.1"
   db_username = var.db_username
   db_password = var.db_password
 }
