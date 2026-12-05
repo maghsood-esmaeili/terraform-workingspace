@@ -1,6 +1,4 @@
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
+
 # when using count and find modules and resources as list
 # output "first_arn" {
 #     value = aws_iam_user.example[0].arn
@@ -36,8 +34,7 @@ output "short_upper_users" {
 output "list_of_hero_presenter" {
     value = [for key, value in var.hero_users : "${key} has ${value} ablility"]
     description = "shows ability of each heros"
-=======
->>>>>>> 4649a3aa648bf89cd4eab21f02618f2393d1d767
+}
 output "uppercase_user_map" {
   value       = { for user, ability in var.users_ability : upper(user) => upper(ability) }
   description = "convert user list to "
@@ -62,8 +59,5 @@ output "for_directive_index_if" {
    %{endif}
   %{~endfor~}
   EOF
-<<<<<<< HEAD
-=======
->>>>>>> 942fddf5923cc99457c24b747308104ce750bc75
->>>>>>> 4649a3aa648bf89cd4eab21f02618f2393d1d767
+
 }
